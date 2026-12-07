@@ -16,19 +16,20 @@ export type Database = {
     Tables: {
       financial_test_results: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           created_at: string
           id: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           id?: string
           slug: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           id?: string
           slug?: string
@@ -39,15 +40,16 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          responses: Json
+          responses: NonNullable<Json>
           scores: Json | null
           slug: string
           test_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          responses?: Json
+          responses?: NonNullable<Json>
           scores?: Json | null
           slug: string
           test_type: string
@@ -55,7 +57,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          responses?: Json
+          responses?: NonNullable<Json>
           scores?: Json | null
           slug?: string
           test_type?: string
