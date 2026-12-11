@@ -11,7 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, RotateCcw, Shield, AlertTriangle, Drama } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import { useTestKeyboard } from '@/hooks/useTestKeyboard';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import { useTestResultSaver } from '@/hooks/useTestResultSaver';
@@ -124,19 +125,7 @@ const calculateScores = (responses: (number | null)[]) => {
 const STORAGE_KEY = 'dark-triad-progress';
 
 const DarkTriadTest = () => {
-  usePageSEO({
-    title: 'Тест темна тріада особистості онлайн | myrhorodskyi.com',
-    description: 'Пройдіть тест Коротка Темна Тріада (SD3) онлайн безкоштовно. 27 питань для оцінки Макіавеллізму, Нарцисизму та Психопатії з детальною інтерпретацією.',
-    canonical: 'https://myrhorodskyi.com/tests/temna-triada',
-    keywords: 'темна тріада тест, тест на нарцисизм онлайн, макіавеллізм тест, психопатія тест, SD3 тест українською, темна тріада безкоштовно',
-    jsonLd: createTestJsonLd({
-      name: 'Коротка Темна Тріада (SD3)',
-      description: 'Тест для оцінки трьох рис особистості: Макіавеллізму, Нарцисизму та Психопатії.',
-      url: 'https://myrhorodskyi.com/tests/temna-triada',
-      questionCount: 27,
-      duration: 'PT5M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/temna-triada'));
 
   const { saveResult } = useTestResultSaver('dark-triad');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

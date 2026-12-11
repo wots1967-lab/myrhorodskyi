@@ -9,6 +9,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Download, RotateCcw, Sparkles, ShieldCheck, AlertTriangle, Layers, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import {
   RadarChart,
@@ -170,12 +171,7 @@ const IFSScaleTest = () => {
   const [responses, setResponses] = useState<(number | null)[]>(Array(57).fill(null));
   const resultRef = useRef<HTMLDivElement>(null);
 
-  usePageSEO({
-    title: 'Клінічна шкала IFS — онлайн тест | myrhorodskyi.com',
-    description: 'Глибинна клінічна діагностика внутрішньої системи за моделлю IFS. 57 тверджень, 10 субшкал: Самість, Критик, Доглядач, Тривожний, Вигнанці та інші. Безкоштовно українською.',
-    canonical: 'https://myrhorodskyi.com/tests/klinichna-shkala-ifs',
-    keywords: 'IFS шкала, внутрішні сімейні системи, клінічний тест IFS, частини особистості, Self-Leadership, психологічний тест українською',
-  });
+  usePageSEO(seoFor('/tests/klinichna-shkala-ifs'));
 
   // --- SCORING ---
   const scores = useMemo(() => {

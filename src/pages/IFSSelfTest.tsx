@@ -9,6 +9,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Download, RotateCcw, Sparkles, ShieldCheck, AlertTriangle, Compass } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import {
   RadarChart,
@@ -79,12 +80,7 @@ const IFSSelfTest = () => {
   const [responses, setResponses] = useState<(number | null)[]>(Array(24).fill(null));
   const resultRef = useRef<HTMLDivElement>(null);
 
-  usePageSEO({
-    title: 'Діагностика Самості (Self) за IFS — онлайн тест | myrhorodskyi.com',
-    description: 'Безкоштовний тест на рівень доступу до Самості (Self-Leadership) за моделлю IFS. 24 питання, 8 якостей, миттєві результати з радарною діаграмою.',
-    canonical: 'https://myrhorodskyi.com/tests/diagnostyka-samosti-ifs',
-    keywords: 'IFS тест, Самість, Self-Leadership, внутрішні сімейні системи, психологічний тест українською',
-  });
+  usePageSEO(seoFor('/tests/diagnostyka-samosti-ifs'));
 
   // --- SCORING ---
   const scores = useMemo(() => {

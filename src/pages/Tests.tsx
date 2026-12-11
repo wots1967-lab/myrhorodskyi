@@ -4,7 +4,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { Brain, Clock, Target, Heart, Dna, Drama, Puzzle, Users, HeartHandshake, Flame, FileText, Compass, Layers, Shield, Banknote, Sparkles } from 'lucide-react';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 const patternBg = '/pattern-bg.webp';
 
 const tests = [
@@ -133,12 +134,7 @@ const tests = [
 ];
 
 const Tests = () => {
-  usePageSEO({
-    title: 'Психологічні тести онлайн | Психолог Сергій Миргородський',
-    description: 'Безкоштовні психологічні тести українською. Тести на тривогу, депресію, вигорання, самооцінку та емоційний інтелект. Пройди тест і дізнайся більше про себе.',
-    canonical: 'https://myrhorodskyi.com/tests',
-    keywords: 'психологічні тести онлайн, тест на тривогу, тест на депресію, тест на вигорання, тест самооцінки, психологічний тест українською',
-  });
+  usePageSEO(seoFor('/tests'));
 
   return (
     <div className="min-h-screen bg-background">

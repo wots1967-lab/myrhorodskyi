@@ -9,7 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, RotateCcw, Shield, AlertTriangle, Puzzle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_YES_NO } from '@/components/KeyboardHints';
 import { useTestResultSaver } from '@/hooks/useTestResultSaver';
 
@@ -182,19 +183,7 @@ const EysenckGraph = ({ e, n }: { e: number; n: number }) => {
 };
 
 const TemperamentTest = () => {
-  usePageSEO({
-    title: 'Тест темпераменту Айзенка онлайн | myrhorodskyi.com',
-    description: 'Визначте свій тип темпераменту за методикою Ганса Айзенка онлайн безкоштовно. 57 питань для оцінки екстраверсії та нейротизму. Сангвінік, холерик, флегматик чи меланхолік?',
-    canonical: 'https://myrhorodskyi.com/tests/temperament-aizenka',
-    keywords: 'тест Айзенка онлайн, тест на темперамент безкоштовно, сангвінік холерик флегматик меланхолік, EPI тест українською, тип темпераменту тест',
-    jsonLd: createTestJsonLd({
-      name: 'Тест на темперамент Айзенка (EPI)',
-      description: 'Визначте свій тип темпераменту за методикою Ганса Айзенка.',
-      url: 'https://myrhorodskyi.com/tests/temperament-aizenka',
-      questionCount: 57,
-      duration: 'PT15M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/temperament-aizenka'));
 
   const { saveResult } = useTestResultSaver('temperament');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

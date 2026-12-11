@@ -3,13 +3,10 @@ import { ArrowLeft } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 
 const PrivacyPolicy = () => {
-  usePageSEO({
-    title: 'Політика конфіденційності | Психолог Сергій Миргородський',
-    description: 'Політика конфіденційності сайту myrhorodskyi.com. Захист персональних даних та конфіденційність терапевтичних сесій.',
-    canonical: 'https://myrhorodskyi.com/privacy',
-  });
+  usePageSEO(seoFor('/privacy'));
 
   return (
     <div className="min-h-[100dvh] pattern-bg">

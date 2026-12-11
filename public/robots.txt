@@ -1,3 +1,7 @@
+# Сторінки сайту відкриті для пошуковиків і AI-пошуку (ChatGPT, Claude, Perplexity, Gemini).
+# Закриті лише старі адреси тестів (вони переадресовуються на нові)
+# і особисті сторінки з результатами фінансового тесту.
+
 User-agent: *
 Allow: /
 Disallow: /tests/beck-anxiety
@@ -6,4 +10,30 @@ Disallow: /tests/beck-depression
 Disallow: /tests/pss10
 Disallow: /tests/dark-triad
 Disallow: /tests/temperament
+Disallow: /tests/finansova-osobystist/result/
+Disallow: /test/result/
+Disallow: /test-result/
+
+# AI-пошук і AI-помічники: явно дозволено (ті самі правила, що й вище)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /tests/beck-anxiety
+Disallow: /tests/broverman
+Disallow: /tests/beck-depression
+Disallow: /tests/pss10
+Disallow: /tests/dark-triad
+Disallow: /tests/temperament
+Disallow: /tests/finansova-osobystist/result/
+Disallow: /test/result/
+Disallow: /test-result/
+
 Sitemap: https://myrhorodskyi.com/sitemap.xml

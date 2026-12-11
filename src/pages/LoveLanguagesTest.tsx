@@ -7,7 +7,8 @@ import { Progress } from '@/components/ui/progress';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, RotateCcw, Heart, MessageCircle, Gift, HandHelping, Clock, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_TWO_OPTIONS } from '@/components/KeyboardHints';
 import {
   BarChart,
@@ -99,19 +100,7 @@ const LoveLanguagesTest = () => {
   const [selectedOption, setSelectedOption] = useState<1 | 2 | null>(null);
   const [answerHistory, setAnswerHistory] = useState<string[]>([]);
 
-  usePageSEO({
-    title: 'Тест 5 мов любові онлайн | myrhorodskyi.com',
-    description: 'Дізнайтеся свою мову любові за методикою Ґері Чепмена. 30 питань онлайн безкоштовно: слова заохочення, якісний час, подарунки, акти служіння, фізичний дотик.',
-    canonical: 'https://myrhorodskyi.com/tests/5-mov-lyubovi',
-    keywords: '5 мов любові тест, тест мови любові онлайн, Ґері Чепмен тест українською, яка моя мова любові, тест мови любові безкоштовно',
-    jsonLd: createTestJsonLd({
-      name: 'Тест: 5 Мов Любові',
-      description: 'Визначте свою мову любові за методикою Ґері Чепмена.',
-      url: 'https://myrhorodskyi.com/tests/5-mov-lyubovi',
-      questionCount: 30,
-      duration: 'PT7M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/5-mov-lyubovi'));
 
   const handleAnswer = useCallback((category: string) => {
     setScores(prev => ({ ...prev, [category]: prev[category] + 1 }));

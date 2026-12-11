@@ -8,7 +8,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowRight, RotateCcw, Shield, Heart, Brain, Sparkles, Baby, Flame } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import {
   RadarChart,
@@ -109,19 +110,7 @@ const MAX_SCORE = 35; // 7 questions × 5 points
 // --- COMPONENT ---
 
 const ExpandedEgoStatesTest = () => {
-  usePageSEO({
-    title: 'Розширений профіль Его-станів — онлайн тест | myrhorodskyi.com',
-    description: 'Пройдіть розширений тест Его-станів з 6 шкалами на основі транзакційного аналізу. 42 питання: Контролюючий Батько, Опікаючий Батько, Дорослий, Вільна Дитина, Слухняна Дитина, Бунтуюча Дитина.',
-    canonical: 'https://myrhorodskyi.com/tests/rozshyrenyi-profil-ego-staniv',
-    keywords: 'розширений тест его-станів, 6 его-станів тест, транзакційний аналіз тест онлайн, его-стани бунтуюча дитина, слухняна дитина тест',
-    jsonLd: createTestJsonLd({
-      name: 'Тест: Розширений Профіль Его-станів',
-      description: 'Глибинний аналіз особистості на основі транзакційного аналізу з 6 функціональними его-станами.',
-      url: 'https://myrhorodskyi.com/tests/rozshyrenyi-profil-ego-staniv',
-      questionCount: 42,
-      duration: 'PT10M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/rozshyrenyi-profil-ego-staniv'));
 
   const { saveResult } = useTestResultSaver('expanded-ego-states');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

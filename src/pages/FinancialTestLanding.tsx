@@ -4,14 +4,10 @@ import Footer from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
 import { Clock, FileText, Target, Brain, Shield } from 'lucide-react';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 
 const FinancialTestLanding = () => {
-  usePageSEO({
-    title: 'Глибокий аналіз фінансової особистості — онлайн тест | myrhorodskyi.com',
-    description: 'Безкоштовний психодіагностичний тест: 140 питань, 14 блоків. Фінансовий психологічний портрет, карта внутрішніх блокувань, діагностика фінансової стелі.',
-    canonical: 'https://myrhorodskyi.com/tests/finansova-osobystist',
-    keywords: 'фінансова психологія, тест фінансова особистість, фінансові переконання, грошові блоки',
-  });
+  usePageSEO(seoFor('/tests/finansova-osobystist'));
 
   const benefits = [
     { icon: Brain, text: 'Фінансовий психологічний портрет' },

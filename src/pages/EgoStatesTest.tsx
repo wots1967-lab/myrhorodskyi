@@ -8,7 +8,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ArrowRight, RotateCcw, Users, Shield, Heart, Brain, Sparkles, Baby } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_EGO_STATES } from '@/components/KeyboardHints';
 import {
   RadarChart,
@@ -137,19 +138,7 @@ const barColors = [
 // --- COMPONENT ---
 
 const EgoStatesTest = () => {
-  usePageSEO({
-    title: 'Тест Его-станів (егограма) онлайн | myrhorodskyi.com',
-    description: 'Пройдіть тест функціональних Его-станів за методикою Джулі Хей онлайн безкоштовно. 40 питань для визначення профілю: Контролюючий Батько, Опікаючий Батько, Дорослий, Вільна Дитина, Адаптована Дитина.',
-    canonical: 'https://myrhorodskyi.com/tests/profil-ego-staniv',
-    keywords: 'тест его-станів онлайн, егограма тест, транзакційний аналіз тест, его стани Джулі Хей, тест его-станів безкоштовно українською',
-    jsonLd: createTestJsonLd({
-      name: 'Тест: Профіль Его-станів (Егограма)',
-      description: 'Тест функціональних Его-станів за методикою Джулі Хей (транзакційний аналіз).',
-      url: 'https://myrhorodskyi.com/tests/profil-ego-staniv',
-      questionCount: 40,
-      duration: 'PT7M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/profil-ego-staniv'));
 
   const { saveResult } = useTestResultSaver('ego-states');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

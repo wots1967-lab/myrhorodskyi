@@ -11,7 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, RotateCcw, Dna, Shield, Phone, CheckCircle2, AlertTriangle, AlertCircle, XCircle, Battery, Brain, Leaf, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import { useTestKeyboard } from '@/hooks/useTestKeyboard';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import { useTestResultSaver } from '@/hooks/useTestResultSaver';
@@ -465,19 +466,7 @@ const interpretations: Record<string, NeurotransmitterInterpretation> = {
 };
 
 const BrovermanTest = () => {
-  usePageSEO({
-    title: 'Тест нейромедіаторів Бровермана — онлайн тест | myrhorodskyi.com',
-    description: 'Пройдіть тест нейромедіаторів Бровермана онлайн безкоштовно. 140 питань для оцінки балансу дофаміну, ацетилхоліну, ГАМК та серотоніну з детальним результатом.',
-    canonical: 'https://myrhorodskyi.com/tests/test-neiromediatoriv-brovermana',
-    keywords: 'тест Бровермана, тест нейромедіаторів онлайн, дофамін серотонін ГАМК ацетилхолін тест, баланс нейромедіаторів безкоштовно, тест Бровермана українською',
-    jsonLd: createTestJsonLd({
-      name: 'Тест нейромедіаторів Бровермана',
-      description: 'Комплексний тест для оцінки балансу нейромедіаторів за методикою Бровермана.',
-      url: 'https://myrhorodskyi.com/tests/test-neiromediatoriv-brovermana',
-      questionCount: 140,
-      duration: 'PT20M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/test-neiromediatoriv-brovermana'));
   const { saveResult } = useTestResultSaver('broverman');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);

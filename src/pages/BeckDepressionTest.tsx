@@ -11,7 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, RotateCcw, CloudRain, Shield, Phone, CheckCircle2, AlertTriangle, AlertCircle, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import { useTestKeyboard } from '@/hooks/useTestKeyboard';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import { useTestResultSaver } from '@/hooks/useTestResultSaver';
@@ -298,19 +299,7 @@ const getInterpretation = (score: number): DepressionLevel => {
 const SUICIDAL_QUESTION_INDEX = 8;
 
 const BeckDepressionTest = () => {
-  usePageSEO({
-    title: 'Шкала депресії Бека — онлайн тест | myrhorodskyi.com',
-    description: 'Пройдіть тест на депресію за шкалою Бека (BDI) онлайн безкоштовно. 21 питання для оцінки ступеня депресивних симптомів з миттєвою інтерпретацією.',
-    canonical: 'https://myrhorodskyi.com/tests/shkala-depresii-beka',
-    keywords: 'шкала депресії Бека, BDI тест, тест на депресію онлайн, тест депресії безкоштовно, рівень депресії, тест Бека депресія українською',
-    jsonLd: createTestJsonLd({
-      name: 'Шкала депресії Бека (BDI)',
-      description: 'Стандартизований тест на депресію за шкалою Бека з 21 питання.',
-      url: 'https://myrhorodskyi.com/tests/shkala-depresii-beka',
-      questionCount: 21,
-      duration: 'PT10M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/shkala-depresii-beka'));
 
   const { saveResult } = useTestResultSaver('beck-depression');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

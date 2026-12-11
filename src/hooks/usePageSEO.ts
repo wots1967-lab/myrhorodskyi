@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SITE_URL, SITE_NAME } from '@/config/seoPages';
 
 interface SEOProps {
   title: string;
@@ -10,9 +11,7 @@ interface SEOProps {
   jsonLd?: Record<string, unknown>;
 }
 
-const BASE_URL = 'https://myrhorodskyi.com';
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
-const SITE_NAME = 'Психолог Сергій Миргородський';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 const usePageSEO = ({ title, description, canonical, keywords, ogType = 'website', ogImage, jsonLd }: SEOProps) => {
   useEffect(() => {
@@ -57,7 +56,20 @@ const usePageSEO = ({ title, description, canonical, keywords, ogType = 'website
         document.head.appendChild(link);
       }
       link.setAttribute('href', canonical);
+      // Мовні альтернативи (hreflang) мають вказувати на цю ж сторінку
+      document
+        .querySelectorAll('link[rel="alternate"][hreflang]')
+        .forEach((el) => el.setAttribute('href', canonical));
     }
+
+    // Збірка вкладає в HTML кожної адреси її власні структуровані дані
+    // (data-prerendered-jsonld="/шлях"). Після переходу всередині сайту
+    // прибираємо ті, що належать іншій сторінці.
+    const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+    const here = norm(window.location.pathname);
+    document.querySelectorAll('script[data-prerendered-jsonld]').forEach((el) => {
+      if (norm(el.getAttribute('data-prerendered-jsonld') || '') !== here) el.remove();
+    });
 
     // JSON-LD structured data
     if (jsonLd) {
@@ -79,34 +91,5 @@ const usePageSEO = ({ title, description, canonical, keywords, ogType = 'website
 
 export default usePageSEO;
 
-// Reusable JSON-LD generator for psychological tests
-export function createTestJsonLd(opts: {
-  name: string;
-  description: string;
-  url: string;
-  questionCount: number;
-  duration: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Quiz",
-    "name": opts.name,
-    "description": opts.description,
-    "url": opts.url,
-    "educationalLevel": "beginner",
-    "inLanguage": "uk",
-    "numberOfQuestions": opts.questionCount,
-    "timeRequired": opts.duration,
-    "isAccessibleForFree": true,
-    "provider": {
-      "@type": "Person",
-      "name": "Сергій Миргородський",
-      "jobTitle": "Психолог",
-      "url": "https://myrhorodskyi.com",
-    },
-    "about": {
-      "@type": "Thing",
-      "name": "Психологічне тестування",
-    },
-  };
-}
+// Генератор структурованих даних для тестів тепер живе в src/config/seoPages.ts
+export { createTestJsonLd } from '@/config/seoPages';

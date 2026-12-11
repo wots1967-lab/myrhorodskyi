@@ -33,6 +33,9 @@ export const sitemapRoutes = [
   { path: "/tests/profil-zahysnykiv-ifs", changefreq: "monthly", priority: 0.8 },
   { path: "/tests/ekzystentsiinyi-profil", changefreq: "monthly", priority: 0.8 },
 
+  // Materials
+  { path: "/resources", changefreq: "monthly", priority: 0.6 },
+
   // Legal
   { path: "/privacy", changefreq: "yearly", priority: 0.3 },
   { path: "/terms", changefreq: "yearly", priority: 0.3 },

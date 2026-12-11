@@ -3,13 +3,10 @@ import { ArrowLeft } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 
 const TermsOfUse = () => {
-  usePageSEO({
-    title: 'Умови використання | Психолог Сергій Миргородський',
-    description: 'Умови використання сайту myrhorodskyi.com та послуг психологічного консультування. Оплата, скасування, правила сесій.',
-    canonical: 'https://myrhorodskyi.com/terms',
-  });
+  usePageSEO(seoFor('/terms'));
 
   return (
     <div className="min-h-[100dvh] pattern-bg">

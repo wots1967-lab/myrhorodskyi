@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Download, RotateCcw, Shield, Crown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints, { HINTS_SCALE } from '@/components/KeyboardHints';
 import {
   BarChart,
@@ -118,12 +119,7 @@ const ProtectorsTest = () => {
   const [responses, setResponses] = useState<(number | null)[]>(Array(25).fill(null));
   const resultRef = useRef<HTMLDivElement>(null);
 
-  usePageSEO({
-    title: 'Профіль захисників психіки (IFS) — онлайн тест | myrhorodskyi.com',
-    description: 'Безкоштовний тест на визначення провідних захисників психіки за моделлю IFS: Перфекціоніст, Доглядач, Критик, Уникаючий, Агресор. 25 питань, миттєві результати.',
-    canonical: 'https://myrhorodskyi.com/tests/profil-zahysnykiv-ifs',
-    keywords: 'IFS тест захисники, менеджери пожежники IFS, внутрішні частини психіки, психологічний тест українською',
-  });
+  usePageSEO(seoFor('/tests/profil-zahysnykiv-ifs'));
 
   // --- SCORING ---
   const scores = useMemo(() => {

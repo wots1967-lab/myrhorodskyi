@@ -9,7 +9,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowLeft, ArrowRight, RotateCcw, Download, AlertTriangle, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import usePageSEO, { createTestJsonLd } from '@/hooks/usePageSEO';
+import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 import KeyboardHints from '@/components/KeyboardHints';
 import {
   BarChart,
@@ -208,20 +209,7 @@ const HINTS = [
 // --- COMPONENT ---
 
 const YSQTest = () => {
-  usePageSEO({
-    title: 'Опитувальник ранніх дезадаптивних схем Янга (YSQ-S3) — онлайн тест | myrhorodskyi.com',
-    description: 'Пройдіть тест YSQ-S3 (90 питань) онлайн безкоштовно українською. Визначте 18 ранніх дезадаптивних схем за методикою Джеффрі Янга. Діагностика глибинних переконань зі схема-терапії з миттєвим результатом.',
-    canonical: 'https://myrhorodskyi.com/tests/opytuvalnyk-rannih-shem-ysq',
-    keywords: 'YSQ-S3 тест онлайн, опитувальник Янга українською, ранні дезадаптивні схеми тест безкоштовно, схема-терапія тест онлайн, Young Schema Questionnaire українською, тест схем Янга, опитувальник ранніх схем, YSQ тест пройти, дезадаптивні схеми діагностика',
-    ogImage: 'https://myrhorodskyi.com/og-image.jpg',
-    jsonLd: createTestJsonLd({
-      name: 'Тест YSQ-S3 — Опитувальник ранніх дезадаптивних схем Янга',
-      description: 'Пройдіть тест YSQ-S3 (90 питань) онлайн безкоштовно українською. Визначте 18 ранніх дезадаптивних схем за методикою Джеффрі Янга зі схема-терапії.',
-      url: 'https://myrhorodskyi.com/tests/opytuvalnyk-rannih-shem-ysq',
-      questionCount: 90,
-      duration: 'PT20M',
-    }),
-  });
+  usePageSEO(seoFor('/tests/opytuvalnyk-rannih-shem-ysq'));
 
   const { saveResult } = useTestResultSaver('ysq');
   const [stage, setStage] = useState<'intro' | 'test' | 'results'>('intro');

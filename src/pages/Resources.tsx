@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { BookOpen } from 'lucide-react';
 import { BOT_URL } from '@/lib/links';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 const patternBg = '/pattern-bg.webp';
 
 const resources = [
@@ -25,12 +26,7 @@ const resources = [
 ];
 
 const Resources = () => {
-  usePageSEO({
-    title: 'Психологічні матеріали та статті | Психолог Сергій Миргородський',
-    description: 'Корисні статті та матеріали з психології: тривога, стосунки, самооцінка, вигорання, сепарація. Практичні інструменти для самостійної роботи.',
-    canonical: 'https://myrhorodskyi.com/resources',
-    keywords: 'статті з психології, психологічні матеріали, самодопомога, тривога, вигорання, стосунки, самооцінка',
-  });
+  usePageSEO(seoFor('/resources'));
 
   return (
     <div className="min-h-screen bg-background">

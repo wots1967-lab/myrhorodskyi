@@ -10,14 +10,10 @@ import RulesSection from '@/components/sections/RulesSection';
 import FAQSection from '@/components/sections/FAQSection';
 import ContactSection from '@/components/sections/ContactSection';
 import usePageSEO from '@/hooks/usePageSEO';
+import { seoFor } from '@/config/seoPages';
 
 const Index = () => {
-  usePageSEO({
-    title: 'Психолог онлайн Сергій Миргородський | Консультація українською',
-    description: 'Психолог онлайн. Працюю з тривогою, вигоранням, стосунками, кризами ідентичності. Інтегративний підхід: CBT, схема-терапія, IFS, юнгіанський аналіз. Консультації українською для клієнтів в Україні та за кордоном.',
-    canonical: 'https://myrhorodskyi.com/',
-    keywords: 'психолог онлайн, психолог українською, консультація психолога, тривога, вигорання, стосунки, схема-терапія, юнгіанський аналіз, IFS, психолог для українців, психолог за кордоном',
-  });
+  usePageSEO(seoFor('/'));
 
   return (
     <div className="min-h-[100dvh] pattern-bg">
