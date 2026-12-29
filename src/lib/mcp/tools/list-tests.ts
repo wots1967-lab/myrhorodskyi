@@ -3,6 +3,7 @@ import { defineTool } from "@lovable.dev/mcp-js";
 const SITE_URL = "https://myrhorodskyi.com";
 
 const TESTS: Array<{ slug: string; title: string; description: string }> = [
+  { slug: "velyka-piatirka", title: "Велика п’ятірка (Big Five, IPIP-NEO)", description: "5 рис і 30 граней особистості порівняно з нормою за віком і статтю, 120 або 300 тверджень." },
   { slug: "shkala-tryvohy-beka", title: "Шкала тривоги Бека (BAI)", description: "Оцінює вираженість симптомів тривоги за останній тиждень." },
   { slug: "shkala-depresii-beka", title: "Шкала депресії Бека (BDI-II)", description: "Класичний скринінг депресивних симптомів." },
   { slug: "shkala-stresu-pss10", title: "Шкала сприйнятого стресу PSS-10", description: "Рівень стресу за останній місяць." },

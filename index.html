@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Посилання на результат «Великої п’ятірки» несе відповіді після знака #.
+      // Прибираємо їх з адреси до завантаження решти скриптів (див. src/lib/bigFive/share.ts).
+      (function () {
+        var h = location.hash;
+        if (h.indexOf('#r=') !== 0) return;
+        try { sessionStorage.setItem('bf-shared', h.slice(3)); } catch (e) { return; }
+        history.replaceState(null, '', location.pathname + location.search);
+      })();
+    </script>
 
     <title>Психолог онлайн Сергій Миргородський | Консультація українською</title>
     <meta name="description" content="Психолог онлайн українською. Тривога, вигорання, стосунки, депресія, панічні атаки. Записатися на консультацію → перша зустріч без тиску. Працюю з українцями в Україні та за кордоном." />
