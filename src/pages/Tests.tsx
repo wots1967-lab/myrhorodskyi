@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Button } from '@/components/ui/button';
-import { Brain, Clock, Target, Heart, Dna, Drama, Puzzle, Users, HeartHandshake, Flame, FileText, Compass, Layers, Shield, Banknote, Sparkles } from 'lucide-react';
+import { Brain, Clock, Target, Heart, Dna, Drama, Puzzle, Users, HeartHandshake, Flame, FileText, Compass, Layers, Shield, Banknote, Sparkles, Fingerprint } from 'lucide-react';
 import usePageSEO from '@/hooks/usePageSEO';
 import { seoFor } from '@/config/seoPages';
 const patternBg = '/pattern-bg.webp';
 
 const tests = [
+  {
+    icon: Fingerprint,
+    title: 'Велика П’ятірка (Big Five)',
+    description: 'Повний профіль характеру: 5 рис і 30 граней порівняно з людьми вашого віку й статі',
+    duration: '~10-40 хвилин',
+    available: true,
+    link: '/tests/velyka-piatirka',
+  },
   {
     icon: Brain,
     title: 'Шкала тривоги Бека (BAI)',

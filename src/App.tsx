@@ -25,6 +25,7 @@ const EgoStatesTest = lazy(() => import("./pages/EgoStatesTest"));
 const ExpandedEgoStatesTest = lazy(() => import("./pages/ExpandedEgoStatesTest"));
 const LoveLanguagesTest = lazy(() => import("./pages/LoveLanguagesTest"));
 const YSQTest = lazy(() => import("./pages/YSQTest"));
+const BigFiveTest = lazy(() => import("./pages/BigFiveTest"));
 const IFSScaleTest = lazy(() => import("./pages/IFSScaleTest"));
 const IFSSelfTest = lazy(() => import("./pages/IFSSelfTest"));
 const ProtectorsTest = lazy(() => import("./pages/ProtectorsTest"));
@@ -67,6 +68,7 @@ const App = () => (
             <Route path="/tests/5-mov-lyubovi" element={<LoveLanguagesTest />} />
             <Route path="/tests/rozshyrenyi-profil-ego-staniv" element={<ExpandedEgoStatesTest />} />
             <Route path="/tests/opytuvalnyk-rannih-shem-ysq" element={<YSQTest />} />
+            <Route path="/tests/velyka-piatirka" element={<BigFiveTest />} />
             <Route path="/tests/diagnostyka-samosti-ifs" element={<IFSSelfTest />} />
             <Route path="/tests/klinichna-shkala-ifs" element={<IFSScaleTest />} />
             <Route path="/tests/profil-zahysnykiv-ifs" element={<ProtectorsTest />} />
@@ -89,6 +91,7 @@ const App = () => (
             <Route path="/tests/pss10" element={<Navigate to="/tests/shkala-stresu-pss10" replace />} />
             <Route path="/tests/dark-triad" element={<Navigate to="/tests/temna-triada" replace />} />
             <Route path="/tests/temperament" element={<Navigate to="/tests/temperament-aizenka" replace />} />
+            <Route path="/tests/big-five" element={<Navigate to="/tests/velyka-piatirka" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

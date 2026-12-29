@@ -28,6 +28,7 @@ export const sitemapRoutes = [
   { path: "/tests/finansova-osobystist", changefreq: "monthly", priority: 0.85 },
   { path: "/tests/rozshyrenyi-profil-ego-staniv", changefreq: "monthly", priority: 0.8 },
   { path: "/tests/5-mov-lyubovi", changefreq: "monthly", priority: 0.8 },
+  { path: "/tests/velyka-piatirka", changefreq: "monthly", priority: 0.85 },
   { path: "/tests/opytuvalnyk-rannih-shem-ysq", changefreq: "monthly", priority: 0.8 },
   { path: "/tests/klinichna-shkala-ifs", changefreq: "monthly", priority: 0.8 },
   { path: "/tests/profil-zahysnykiv-ifs", changefreq: "monthly", priority: 0.8 },
